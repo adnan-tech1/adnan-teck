@@ -162,3 +162,7 @@ window.addEventListener("resize", () => {
 });
 
 console.info("Adnan Tech website loaded successfully.");
+
+// Work filters (menu and websites only) and footer year
+const yearEl=document.querySelector('#year'); if(yearEl) yearEl.textContent=new Date().getFullYear();
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('.work-card').forEach(card=>{const show=f==='all'||card.dataset.category===f;card.classList.toggle('hidden',!show);card.classList.toggle('hide',!show);});}));
