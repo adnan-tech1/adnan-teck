@@ -63,6 +63,8 @@ const countObserver = new IntersectionObserver((entries, observer) => {
 
 function animateNumber(element) {
   const target = Number(element.dataset.count || 0);
+
+['name','service','message'].forEach(id=>{const el=document.getElementById(id); if(el&&!el.name) el.name=id;});
   const duration = 1300;
   const start = performance.now();
 
